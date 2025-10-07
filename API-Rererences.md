@@ -408,6 +408,183 @@ SDK のバージョンを表す `String` を返す。
 
 SDK のバージョンを示す、[Semantic Versioning 2.0.0](https://semver.org/lang/ja/) 形式の文字列。
 
+## MaioBannerSize
+_2.0.6 +_
+```kotlin
+data class MaioBannerSize
+```
+
+バナー広告のサイズを表すクラス。
+### val BANNER: MaioBannerSize
+_2.0.6 +_
+```kotlin
+val BANNER: MaioBannerSize
+```
+
+320 x 50 の大きさを表す。
+### val BIG_BANNER: MaioBannerSize
+_2.0.6 +_
+```kotlin
+val BIG_BANNER: MaioBannerSize
+```
+
+320 x 100 の大きさを表す。
+### val MEDIUM_RECTANGLE: MaioBannerSize
+_2.0.6 +_
+```kotlin
+val MEDIUM_RECTANGLE: MaioBannerSize
+```
+
+300 x 250 の大きさを表す。
+## MaioBannerView
+_2.0.6 +_
+```kotlin
+class MaioBannerView : FrameLayout
+```
+
+バナー広告の読み込みと表示を管理するクラス。
+### var zoneId: String?
+_2.0.6 +_
+```kotlin
+var zoneId: String?
+```
+
+maio の管理画面から発行されるゾーン識別子。
+### var size: MaioBannerSize?
+_2.0.6 +_
+```kotlin
+var size: MaioBannerSize?
+```
+
+要求するバナーのサイズ。
+### var listener: MaioBannerListener?
+_2.0.6 +_
+```kotlin
+var listener: MaioBannerListener?
+```
+
+PlayStore をアプリ内で表示する際のベースとなる 。
+### var isReady: Bool
+_2.0.6 +_
+```kotlin
+var isReady: Bool
+```
+
+バナー広告が読み込み済みかどうかを示すフラグ。true: 読み込み済み false: 未読み込み。
+### init(Context: context, zoneId: String, size: MaioBannerSize? = null)
+_2.0.6 +_
+```kotlin
+init(Context: context, zoneId: String, size: MaioBannerSize? = null)
+```
+
+コードベースで MaioBannerView を生成する際に用いるコンストラクタ。
+#### Parameters
+- zoneId
+    - maio の管理画面から発行されるゾーン識別子
+- size
+    - 要求するバナーのサイズ
+### func load(test: Boolean= false)
+_2.0.6 +_
+```kotlin
+func load(test: Boolean= false)
+```
+
+#### Parameters
+- testMode
+    - テストモードとしてリクエストするかどうかのフラグ。true: テストモード有効 false: 本番稼働。
+### fun pause()
+_2.0.6 +_
+```kotlin
+fun pause()
+```
+
+広告に、一時停止のメッセージを送ります。
+### fun resume()
+_2.0.6 +_
+```kotlin
+fun resume()
+```
+
+広告に、再開のメッセージを送ります。
+### fun destroy()
+_2.0.6 +_
+```kotlin
+fun destroy()
+```
+
+手動で広告のリソースを破棄します。以後、インスタンスは広告を動作させられません。
+## MaioBannerListener
+_2.0.6 +_
+```kotlin
+interface MaioBannerListener
+```
+
+バナー広告に関する通知を受け取るためのプロトコル。
+### optional fun loaded(ad: MaioBannerView)
+_2.0.6 +_
+```kotlin
+optional fun loaded(ad: MaioBannerView)
+```
+
+広告の読み込みが完了した時に呼ばれるイベント。
+#### Parameters
+- ad
+    - 呼び出し元の広告インスタンス
+### optional fun failedToLoad(ad: MaioBannerView, errorCode: Int)
+_2.0.6 +_
+```kotlin
+optional fun failedToLoad(ad: MaioBannerView, errorCode: Int)
+```
+
+広告の読み込みに失敗した時に呼ばれるイベント。
+#### Parameters
+- ad
+    - 呼び出し元の広告インスタンス
+- errorCode
+    - エラー理由を示す値。詳細は ErrorCode を参照。
+### optional fun impression(ad: MaioBannerView)
+_2.0.6 +_
+```kotlin
+optional fun impression(ad: MaioBannerView)
+```
+
+広告のインプレッションが記録された時に呼ばれるイベント。
+#### Parameters
+- ad
+    - 呼び出し元の広告インスタンス
+### optional fun clicked(ad: MaioBannerView)
+_2.0.6 +_
+```kotlin
+optional fun clicked(ad: MaioBannerView)
+```
+
+広告のクリックが発生した時に呼ばれるイベント。
+#### Parameters
+- ad
+    - 呼び出し元の広告インスタンス
+### optional fun leftApplication(ad: MaioBannerView)
+_2.0.6 +_
+```kotlin
+optional fun leftApplication(ad: MaioBannerView)
+```
+
+アプリケーションからの離脱が発生した時に呼ばれるイベント。
+#### Parameters
+- ad
+    - 呼び出し元の広告インスタンス
+### optional fun failedToShow(ad: MaioBannerView, errorCode: Int)
+_2.0.6 +_
+```kotlin
+optional fun failedToShow(ad: MaioBannerView, errorCode: Int)
+```
+
+広告の表示に失敗した時に呼ばれるイベント。
+#### Parameters
+- ad
+    - 呼び出し元の広告インスタンス
+- errorCode
+    - エラー理由を示す値。詳細は ErrorCode を参照。
+
 ## ErrorCode
 
 _2.0.0 +_
@@ -436,6 +613,7 @@ ErrorCode = Int
 | 108xx     | `MaioRequest` が `null` でした。                                                 |
 | 109xx     | ディスク容量が不十分でした。                                                     |
 | 110xx     | 対応していない Android バージョンです。                                          |
+|111xx | バナーサイズがありません。                                                            |
 | 201xx     | 広告の有効期限が切れました。                                                     |
 | 202xx     | 広告の準備ができていません。                                                     |
 | 203xx     | 広告はすでに表示されています。                                                   |
